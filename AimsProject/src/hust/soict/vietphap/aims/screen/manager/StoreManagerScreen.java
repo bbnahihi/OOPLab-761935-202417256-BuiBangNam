@@ -18,6 +18,9 @@ import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import hust.soict.vietphap.aims.media.Media;
 import hust.soict.vietphap.aims.store.Store;
+import hust.soict.vietphap.aims.media.Book;
+import hust.soict.vietphap.aims.media.CompactDisc;
+import hust.soict.vietphap.aims.media.DigitalVideoDisc;
 
 public class StoreManagerScreen extends JFrame {
     private Store store;
@@ -46,13 +49,36 @@ public class StoreManagerScreen extends JFrame {
 
     JMenuBar createMenuBar() {
         JMenu menu = new JMenu("Options");
-        menu.add(new JMenuItem("View store"));
+        JMenuItem viewStoreMenu = new JMenuItem("View store");
+        menu.add(viewStoreMenu);
         
+        viewStoreMenu.addActionListener(e -> {
+            new StoreManagerScreen(store);
+            dispose();
+        });
+
         JMenu smUpdateStore = new JMenu("Update Store");
-        smUpdateStore.add(new JMenuItem("Add Book"));
-        smUpdateStore.add(new JMenuItem("Add CD"));
-        smUpdateStore.add(new JMenuItem("Add DVD"));
+        JMenuItem addBookMenu = new JMenuItem("Add Book");
+        JMenuItem addCDMenu = new JMenuItem("Add CD");
+        JMenuItem addDVDMenu = new JMenuItem("Add DVD");
+        
+        smUpdateStore.add(addBookMenu);
+        smUpdateStore.add(addCDMenu);
+        smUpdateStore.add(addDVDMenu);
         menu.add(smUpdateStore);
+
+        addBookMenu.addActionListener(e -> {
+            new AddBookToStoreScreen(store);
+            dispose();
+        });
+        addCDMenu.addActionListener(e -> {
+            new AddCompactDiscToStoreScreen(store);
+            dispose();
+        });
+        addDVDMenu.addActionListener(e -> {
+            new AddDigitalVideoDiscToStoreScreen(store);
+            dispose();
+        });
 
         JMenuBar menuBar = new JMenuBar();
         menuBar.setLayout(new FlowLayout(FlowLayout.LEFT));
@@ -79,7 +105,7 @@ public class StoreManagerScreen extends JFrame {
 
     JPanel createCenter() {
         JPanel center = new JPanel();
-        center.setLayout(new GridLayout(3, 3, 2, 2));
+        center.setLayout(new GridLayout(0, 3, 2, 2));
 
         ArrayList<Media> mediaInStore = store.getItemsInStore();
         for (int i = 0; i < mediaInStore.size(); i++) {

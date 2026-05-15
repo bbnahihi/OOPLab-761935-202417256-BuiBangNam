@@ -59,7 +59,7 @@ public class NumberGrid extends JFrame {
                     tfDisplay.setText(currentText.substring(0, currentText.length() - 1));
                 }
             } else {
-                tfDisplay.setText("");
+                 tfDisplay.setText("");
             }
         }
     }

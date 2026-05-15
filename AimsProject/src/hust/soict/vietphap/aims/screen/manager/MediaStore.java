@@ -31,14 +31,23 @@ public class MediaStore extends JPanel {
 
         if (media instanceof Playable) {
             JButton playButton = new JButton("Play");
+            playButton.addActionListener(e -> {
+                javax.swing.JDialog dialog = new javax.swing.JDialog();
+                dialog.setTitle("Playing");
+                dialog.setSize(300, 200);
+                dialog.setLayout(new FlowLayout());
+                dialog.add(new JLabel("Playing: " + media.getTitle()));
+                dialog.setLocationRelativeTo(null);
+                dialog.setVisible(true);
+            });
             container.add(playButton);
         }
 
         this.add(Box.createVerticalGlue());
         this.add(title);
         this.add(cost);
+        this.add(container); 
         this.add(Box.createVerticalGlue());
-        this.add(container);
 
         this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
     }
